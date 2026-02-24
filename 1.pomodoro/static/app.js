@@ -8,12 +8,15 @@
   const BREAK_SECONDS = BREAK_MINUTES * 60;
   const CIRCUMFERENCE = 2 * Math.PI * 90; // SVG circle r=90
 
+  const POMODOROS_PER_SET = 4;
+
   // --- 状態 ---
   let totalSeconds = WORK_SECONDS;
   let remainingSeconds = WORK_SECONDS;
   let isRunning = false;
   let isBreak = false;
   let timerId = null;
+  let currentSession = 0; // 0-3 (現在のポモドーロ番号)
 
   // 統計（localStorage で永続化、日付でリセット）
   const STATS_KEY = 'pomodoro_stats';
@@ -45,6 +48,10 @@
   const resetBtn = document.getElementById('resetBtn');
   const completedCount = document.getElementById('completedCount');
   const focusTime = document.getElementById('focusTime');
+  const workTab = document.getElementById('workTab');
+  const breakTab = document.getElementById('breakTab');
+  const skipBtn = document.getElementById('skipBtn');
+  const sessionDots = document.querySelectorAll('.session-dot');
 
   // --- 表示更新 ---
   function formatTime(seconds) {
@@ -75,6 +82,19 @@
     // プログレスリングの色
     progressRing.style.stroke = isBreak ? '#00b894' : '#6c5ce7';
 
+    // モードタブ
+    workTab.classList.toggle('active', !isBreak);
+    breakTab.classList.toggle('active', isBreak);
+
+    // スキップ・リセットボタンの色切替
+    const outlineBtns = [resetBtn, skipBtn];
+    outlineBtns.forEach(btn => {
+      btn.classList.toggle('break-mode', isBreak);
+    });
+
+    // セッションインジケーター
+    updateSessionDots();
+
     // ボタン
     if (isRunning) {
       startStopBtn.textContent = '停止';
@@ -89,6 +109,17 @@
     const stats = loadStats();
     completedCount.textContent = stats.completed;
     focusTime.textContent = formatFocusTime(stats.focusSeconds);
+  }
+
+  function updateSessionDots() {
+    sessionDots.forEach((dot, i) => {
+      dot.classList.remove('completed', 'current');
+      if (i < currentSession) {
+        dot.classList.add('completed');
+      } else if (i === currentSession && !isBreak) {
+        dot.classList.add('current');
+      }
+    });
   }
 
   // --- 通知 ---
@@ -156,6 +187,12 @@
         saveStats(stats);
         updateStats();
 
+        // セッション進行
+        currentSession++;
+        if (currentSession >= POMODOROS_PER_SET) {
+          currentSession = 0;
+        }
+
         sendNotification('🍅 ポモドーロ完了！', '休憩を取りましょう（5分）');
 
         // 休憩フェーズへ
@@ -212,6 +249,40 @@
   });
 
   resetBtn.addEventListener('click', resetTimer);
+
+  // モードタブ切替
+  workTab.addEventListener('click', () => {
+    stopTimer();
+    isBreak = false;
+    totalSeconds = WORK_SECONDS;
+    remainingSeconds = WORK_SECONDS;
+    updateDisplay();
+  });
+
+  breakTab.addEventListener('click', () => {
+    stopTimer();
+    isBreak = true;
+    totalSeconds = BREAK_SECONDS;
+    remainingSeconds = BREAK_SECONDS;
+    updateDisplay();
+  });
+
+  // スキップボタン
+  skipBtn.addEventListener('click', () => {
+    stopTimer();
+    if (!isBreak) {
+      // 作業→休憩（完了としてカウントしない）
+      isBreak = true;
+      totalSeconds = BREAK_SECONDS;
+      remainingSeconds = BREAK_SECONDS;
+    } else {
+      // 休憩→作業
+      isBreak = false;
+      totalSeconds = WORK_SECONDS;
+      remainingSeconds = WORK_SECONDS;
+    }
+    updateDisplay();
+  });
 
   // --- 初期化 ---
   updateDisplay();

@@ -67,6 +67,74 @@ body {
     color: #00b894;
 }
 
+/* モード切替タブ */
+.mode-tabs {
+    display: flex;
+    gap: 8px;
+    background: #f0f0f0;
+    border-radius: 20px;
+    padding: 4px;
+}
+
+.mode-tab {
+    padding: 8px 20px;
+    border: none;
+    border-radius: 16px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    background: transparent;
+    color: #636e72;
+    transition: all 0.2s ease;
+}
+
+.mode-tab.active[data-mode="work"] {
+    background: #6c5ce7;
+    color: #fff;
+}
+
+.mode-tab.active[data-mode="break"] {
+    background: #00b894;
+    color: #fff;
+}
+
+.mode-tab:hover:not(.active) {
+    background: #e0e0e0;
+}
+
+/* セッションインジケーター */
+.session-indicator {
+    display: flex;
+    gap: 10px;
+}
+
+.session-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #e0e0e0;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.session-dot.completed {
+    background: #6c5ce7;
+}
+
+.session-dot.completed::after {
+    content: '🍅';
+    font-size: 12px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.session-dot.current {
+    border: 2px solid #6c5ce7;
+    background: #f0edff;
+}
+
 .timer-ring-wrapper {
     position: relative;
     width: 220px;
@@ -175,6 +243,16 @@ body {
     color: #b2bec3;
 }
 
+/* 休憩中のボタン色 */
+.btn-outline.break-mode {
+    color: #00b894;
+    border-color: #00b894;
+}
+
+.btn-outline.break-mode:hover {
+    background: #e6f9f4;
+}
+
 /* レスポンシブ */
 @media (max-width: 420px) {
     .container {
@@ -191,5 +269,13 @@ body {
         padding: 10px 24px;
         font-size: 14px;
         min-width: 90px;
+    }
+    .mode-tab {
+        padding: 6px 14px;
+        font-size: 12px;
+    }
+    .controls {
+        flex-wrap: wrap;
+        justify-content: center;
     }
 }

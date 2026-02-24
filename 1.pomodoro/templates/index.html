@@ -21,6 +21,11 @@
             <div class="timer-section">
                 <p class="phase-label" id="phaseLabel">作業中</p>
 
+                <div class="mode-tabs">
+                    <button class="mode-tab active" id="workTab" data-mode="work">作業 25分</button>
+                    <button class="mode-tab" id="breakTab" data-mode="break">休憩 5分</button>
+                </div>
+
                 <div class="timer-ring-wrapper">
                     <svg class="timer-ring" viewBox="0 0 200 200">
                         <circle class="ring-bg" cx="100" cy="100" r="90"
@@ -35,9 +40,17 @@
                     <div class="timer-display" id="timerDisplay">25:00</div>
                 </div>
 
+                <div class="session-indicator" id="sessionIndicator">
+                    <span class="session-dot" data-index="0"></span>
+                    <span class="session-dot" data-index="1"></span>
+                    <span class="session-dot" data-index="2"></span>
+                    <span class="session-dot" data-index="3"></span>
+                </div>
+
                 <div class="controls">
                     <button class="btn btn-primary" id="startStopBtn">開始</button>
                     <button class="btn btn-outline" id="resetBtn">リセット</button>
+                    <button class="btn btn-outline" id="skipBtn">スキップ</button>
                 </div>
             </div>
         </div>
