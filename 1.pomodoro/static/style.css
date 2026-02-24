@@ -1,0 +1,195 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+    font-family: 'Segoe UI', 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 380px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.card {
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    padding: 24px;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.app-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #2d3436;
+}
+
+.window-controls {
+    display: flex;
+    gap: 8px;
+    color: #b2bec3;
+    font-size: 14px;
+}
+
+.timer-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+}
+
+.phase-label {
+    font-size: 16px;
+    color: #636e72;
+    font-weight: 500;
+}
+
+/* 休憩中の表示色 */
+.phase-label.break {
+    color: #00b894;
+}
+
+.timer-ring-wrapper {
+    position: relative;
+    width: 220px;
+    height: 220px;
+}
+
+.timer-ring {
+    width: 100%;
+    height: 100%;
+}
+
+.ring-progress {
+    transition: stroke-dashoffset 0.5s ease;
+}
+
+.timer-display {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 48px;
+    font-weight: 700;
+    color: #2d3436;
+    letter-spacing: 2px;
+}
+
+.controls {
+    display: flex;
+    gap: 16px;
+}
+
+.btn {
+    padding: 12px 32px;
+    border-radius: 25px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 2px solid #6c5ce7;
+    min-width: 110px;
+}
+
+.btn-primary {
+    background: #6c5ce7;
+    color: #fff;
+    border-color: #6c5ce7;
+}
+
+.btn-primary:hover {
+    background: #5a4bd1;
+    border-color: #5a4bd1;
+}
+
+.btn-outline {
+    background: transparent;
+    color: #6c5ce7;
+    border-color: #6c5ce7;
+}
+
+.btn-outline:hover {
+    background: #f0edff;
+}
+
+/* 停止ボタン状態 */
+.btn-primary.running {
+    background: #e17055;
+    border-color: #e17055;
+}
+
+.btn-primary.running:hover {
+    background: #d35843;
+    border-color: #d35843;
+}
+
+.stats-card {
+    padding: 20px 24px;
+}
+
+.stats-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #2d3436;
+    margin-bottom: 12px;
+}
+
+.stats-row {
+    display: flex;
+    justify-content: space-around;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.stat-value {
+    font-size: 28px;
+    font-weight: 700;
+    color: #6c5ce7;
+}
+
+.stat-label {
+    font-size: 13px;
+    color: #b2bec3;
+}
+
+/* レスポンシブ */
+@media (max-width: 420px) {
+    .container {
+        max-width: 100%;
+    }
+    .timer-ring-wrapper {
+        width: 180px;
+        height: 180px;
+    }
+    .timer-display {
+        font-size: 40px;
+    }
+    .btn {
+        padding: 10px 24px;
+        font-size: 14px;
+        min-width: 90px;
+    }
+}

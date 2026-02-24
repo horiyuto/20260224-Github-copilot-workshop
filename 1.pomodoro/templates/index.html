@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ポモドーロタイマー</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="card main-card">
+            <div class="card-header">
+                <h1 class="app-title">ポモドーロタイマー</h1>
+                <div class="window-controls">
+                    <span class="dot">—</span>
+                    <span class="dot">□</span>
+                    <span class="dot">×</span>
+                </div>
+            </div>
+
+            <div class="timer-section">
+                <p class="phase-label" id="phaseLabel">作業中</p>
+
+                <div class="timer-ring-wrapper">
+                    <svg class="timer-ring" viewBox="0 0 200 200">
+                        <circle class="ring-bg" cx="100" cy="100" r="90"
+                                fill="none" stroke="#e8e8e8" stroke-width="10"/>
+                        <circle class="ring-progress" id="progressRing"
+                                cx="100" cy="100" r="90"
+                                fill="none" stroke="#6c5ce7" stroke-width="10"
+                                stroke-linecap="round"
+                                stroke-dasharray="565.48" stroke-dashoffset="0"
+                                transform="rotate(-90 100 100)"/>
+                    </svg>
+                    <div class="timer-display" id="timerDisplay">25:00</div>
+                </div>
+
+                <div class="controls">
+                    <button class="btn btn-primary" id="startStopBtn">開始</button>
+                    <button class="btn btn-outline" id="resetBtn">リセット</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card stats-card">
+            <h2 class="stats-title">今日の進捗</h2>
+            <div class="stats-row">
+                <div class="stat-item">
+                    <span class="stat-value" id="completedCount">0</span>
+                    <span class="stat-label">完了</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value" id="focusTime">0分</span>
+                    <span class="stat-label">集中時間</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
